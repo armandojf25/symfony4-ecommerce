@@ -1,0 +1,17 @@
+{% extends 'layout/base.html.twig' %}
+{% block title %}Admin{% endblock %}
+{% block body %}
+<h2>Admin Dashboard</h2>
+<div class="row mb-4">
+    <div class="col-md-4"><div class="card text-center"><div class="card-body"><h3>{{ products|length }}</h3><p>Products</p></div></div></div>
+    <div class="col-md-4"><div class="card text-center"><div class="card-body"><h3>{{ orders|length }}</h3><p>Recent Orders</p></div></div></div>
+</div>
+<h4>Products <a href="{{ path('admin_product_new') }}" class="btn btn-success btn-sm">+ New</a></h4>
+<table class="table table-sm"><thead><tr><th>Name</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr></thead><tbody>
+{% for p in products %}<tr><td>{{ p.name }}</td><td>&euro;{{ p.price|number_format(2) }}</td><td>{{ p.stock }}</td><td>{{ p.active ? '✓' : '✗' }}</td><td><a href="{{ path('admin_product_edit', {id:p.id}) }}" class="btn btn-sm btn-outline-primary">Edit</a></td></tr>{% endfor %}
+</tbody></table>
+<h4 class="mt-4">Recent Orders</h4>
+<table class="table table-sm"><thead><tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead><tbody>
+{% for o in orders %}<tr><td>{{ o.id }}</td><td>{{ o.customerName }}</td><td>&euro;{{ o.total|number_format(2) }}</td><td><span class="badge badge-{{ o.status == 'paid' ? 'success' : 'warning' }}">{{ o.status }}</span></td><td>{{ o.createdAt|date('Y-m-d H:i') }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}
