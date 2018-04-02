@@ -1,0 +1,4 @@
+.card-img-top { height: 200px; object-fit: cover; }
+.card-footer { background: transparent; }
+.navbar-brand { font-size: 1.3em; }
+.product-detail img { max-height: 400px; object-fit: contain; }

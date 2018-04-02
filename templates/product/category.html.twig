@@ -1,0 +1,6 @@
+{% extends 'layout/base.html.twig' %}
+{% block title %}{{ category.name }}{% endblock %}
+{% block body %}
+<h2>{{ category.name }}</h2>
+<div class="row">{% for p in products %}<div class="col-md-4 mb-4"><div class="card h-100"><div class="card-body"><h5><a href="{{ path('product_show',{id:p.id}) }}">{{ p.name }}</a></h5><p class="h5 text-primary">&euro;{{ p.price|number_format(2) }}</p></div><div class="card-footer"><form action="{{ path('cart_add',{id:p.id}) }}" method="POST" class="d-inline"><button class="btn btn-primary btn-sm">Add to Cart</button></form></div></div></div>{% endfor %}</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'layout/base.html.twig' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block body %}
+<div class="row product-detail">
+    <div class="col-md-6">{% if product.image %}<img src="{{ product.image }}" class="img-fluid">{% endif %}</div>
+    <div class="col-md-6">
+        <h1>{{ product.name }}</h1>
+        <p class="text-muted">{{ product.category ? product.category.name : '' }}</p>
+        <p class="h3 text-primary mb-3">&euro;{{ product.price|number_format(2) }}</p>
+        <p>{{ product.description }}</p>
+        <p>Stock: {{ product.stock }}</p>
+        {% if product.stock > 0 %}
+        <form action="{{ path('cart_add', {id: product.id}) }}" method="POST">
+            <button class="btn btn-primary btn-lg">Add to Cart</button>
+        </form>
+        {% else %}<p class="text-danger">Out of stock</p>{% endif %}
+        <a href="{{ path('home') }}" class="btn btn-link mt-3">&larr; Back to shop</a>
+    </div>
+</div>
+{% endblock %}
